@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="personajes de harry potter">
+  <meta name="robots" content="index, follow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>harry potter api</title>
+  <link rel="stylesheet" href="prueba de estilo.css">
+</head>
+<body>
+
+<!-- encabezado de la página -->
+<header class="shadow">
+  <div class="container-logo">
+    <img src="logito.png" alt="logo harry potter">
+  </div>
+  <div>
+    <!-- botón para cambiar entre modo claro y oscuro -->
+    <button id="btn-dark-mode">dark mode</button>
+  </div>
+</header>
+
+<!-- parte principal de la página, como la portada -->
+<section class="main-container">
+  <p>active theory</p>
+  <h1>harry potter</h1>
+  <span>characters & magic world</span>
+</section>
+
+<!-- barra de búsqueda para buscar personajes -->
+<div class="search">
+  <input class="shadow" type="text" placeholder="buscar personaje..." id="searchInput">
+  <button id="btnBuscar">buscar</button>
+</div>
+
+<!-- aquí se mostrarán las tarjetas con los personajes -->
+<div id="personajes" class="personajes-container"></div>
+
+<!-- ventana emergente (modal) para mostrar más información del personaje -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <span id="closeModal">&times;</span>
+    <img id="modalImage" src="" alt="imagen del personaje">
+    <h2 id="modalName"></h2>
+    <p id="modalHouse"></p>
+    <p id="modalActor"></p>
+    <p id="modalSpecies"></p>
+    <p id="modalWand"></p>
+    <p id="modalPatronus"></p>
+  </div>
+</div>
+
+<!-- botón para mostrar más personajes -->
+<div class="btn-container">
+  <button id="btn-load-more">cargar más personajes</button>
+</div>
+
+<script> 
+  // aquí guardaremos los personajes de la api
+  let personajes = [];
+  // número de página que se está mostrando
+  let page = 0;
+  // cuántos personajes se mostrarán por grupo
+  const limit = 10;
+
+  // muestra el mensaje cargando mientras se trae la info
+  function renderLoader() {
+    const contenedor = document.getElementById('personajes');
+    const loader = document.createElement('div');
+    loader.setAttribute('id', 'loader');
+    loader.appendChild(document.createTextNode('cargando...'));
+    contenedor.appendChild(loader);
+  }
+
+  // quita el mensaje de cargando cuando termina
+  function hiddenLoader() {
+    const loader = document.getElementById('loader');
+    if (loader) loader.remove();
+  }
+   
+  // obtiene los personajes desde la api
+  async function obtener_personajes() {
+    renderLoader(); // muestra el cargando
+    try {
+      // pide los datos a la api de harry potter
+      const response = await fetch('https://hp-api.onrender.com/api/characters');
+      // convierte la respuesta a formato json 
+      const data = await response.json();
+      // guarda todos los personajes en la variable
+      personajes = data;
+      // muestra los personajes en pantalla
+      mostrar_personajes();
+    } catch (error) {
+      console.error('error al obtener los personajes:', error);
+    }
+    hiddenLoader(); // quita el cargando
+  }
+
+  // muestra los personajes en la página
+  function mostrar_personajes() {
+    const contenedor = document.getElementById('personajes');
+    const start = page * limit; // desde dónde empieza el bloque
+    const end = start + limit;  // hasta dónde termina
+
+    // toma los personajes de la página actual y quita los que no tienen imagen
+    const personajesPagina = personajes
+      .slice(start, end)
+      .filter(p => p.image && p.image.trim() !== "");
+
+    // recorre cada personaje y crea su tarjeta
+    personajesPagina.forEach((p) => {
+      const tarjeta = document.createElement('div');
+      tarjeta.classList.add('pelicula');
+
+      const imagen = document.createElement('img');
+      imagen.src = p.image;
+      imagen.alt = p.name;
+
+      const nombre = document.createElement('h3');
+      nombre.textContent = p.name;
+
+      const casa = document.createElement('p');
+      casa.textContent = p.house ? `casa: ${p.house}` : 'casa: desconocida';
+
+      // cuando se hace clic en una tarjeta, se abre el modal
+      tarjeta.addEventListener('click', () => mostrarInfo(p));
+
+      // agrega la imagen, el nombre y la casa a la tarjeta
+      tarjeta.appendChild(imagen);
+      tarjeta.appendChild(nombre);
+      tarjeta.appendChild(casa);
+
+      // agrega la tarjeta al contenedor principal
+      contenedor.appendChild(tarjeta);
+    });
+  }
+
+  // muestra más personajes (siguiente bloque)
+  function loadMore() {
+    page++;
+    mostrar_personajes();
+  }
+
+  // busca personajes por nombre
+  function buscarPersonaje() {
+    const input = document.getElementById('searchInput').value.toLowerCase();
+    const contenedor = document.getElementById('personajes');
+    // limpia la pantalla antes de mostrar los resultados
+    contenedor.innerHTML = '';
+
+    // filtra los personajes que coincidan con el texto
+    const filtrados = personajes
+      .filter(p => p.name.toLowerCase().includes(input))
+      .filter(p => p.image && p.image.trim() !== "");
+
+    // crea una tarjeta por cada personaje encontrado
+    filtrados.forEach((p) => {
+      const tarjeta = document.createElement('div');
+      tarjeta.classList.add('pelicula');
+
+      const imagen = document.createElement('img');
+      imagen.src = p.image;
+      imagen.alt = p.name;
+
+      const nombre = document.createElement('h3');
+      nombre.textContent = p.name;
+
+      const casa = document.createElement('p');
+      casa.textContent = p.house ? `casa: ${p.house}` : 'casa: desconocida';
+
+      // cuando se hace clic, muestra el modal con la info del personaje
+      tarjeta.addEventListener('click', () => mostrarInfo(p));
+
+      tarjeta.appendChild(imagen);
+      tarjeta.appendChild(nombre);
+      tarjeta.appendChild(casa);
+      contenedor.appendChild(tarjeta);
+    });
+  }
+
+  // botón para cambiar entre modo oscuro y claro
+  const darkModeButton = document.getElementById('btn-dark-mode');
+  function toggleDarkMode() {
+    // agrega o quita la clase "dark-mode" al cuerpo de la página
+    document.body.classList.toggle('dark-mode');
+    // cambia el texto del botón dependiendo del modo
+    darkModeButton.textContent = document.body.classList.contains('dark-mode')
+      ? 'light mode'
+      : 'dark mode';
+  }
+
+  // configuración del modal (ventana de información)
+  const modal = document.getElementById('modal');
+  const closeModal = document.getElementById('closeModal');
+  const modalImage = document.getElementById('modalImage');
+  const modalName = document.getElementById('modalName');
+  const modalHouse = document.getElementById('modalHouse');
+  const modalActor = document.getElementById('modalActor');
+  const modalSpecies = document.getElementById('modalSpecies');
+  const modalWand = document.getElementById('modalWand');
+  const modalPatronus = document.getElementById('modalPatronus');
+
+  // muestra la información del personaje dentro del modal
+  function mostrarInfo(p) {
+    modalImage.src = p.image || 'https://via.placeholder.com/200x280';
+    modalName.textContent = p.name;
+    modalHouse.textContent = `casa: ${p.house || 'desconocida'}`;
+    modalActor.textContent = `actor: ${p.actor || 'desconocido'}`;
+    modalSpecies.textContent = `especie: ${p.species || 'desconocida'}`;
+    modalWand.textContent = `varita: ${p.wand?.core || 'no registrada'}`;
+    modalPatronus.textContent = `patronus: ${p.patronus || 'ninguno'}`;
+    // muestra el modal en pantalla
+    modal.style.display = 'flex';
+  }
+
+  // cierra el modal cuando se hace clic en la x
+  closeModal.addEventListener('click', () => modal.style.display = 'none');
+  // también cierra el modal si se hace clic fuera de él
+  window.addEventListener('click', e => {
+    if (e.target === modal) modal.style.display = 'none';
+  });
+
+  // eventos de los botones
+  document.getElementById('btn-load-more').addEventListener('click', loadMore);
+  document.getElementById('btnBuscar').addEventListener('click', buscarPersonaje);
+  darkModeButton.addEventListener('click', toggleDarkMode);
+
+  // al abrir la página, se obtienen los personajes
+  obtener_personajes();
+</script>
+
+</body>
+</html>

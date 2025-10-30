@@ -1,0 +1,311 @@
+/* enlace de tipografía sacada de google */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Spectral:wght@400;500&display=swap');
+
+/* fondo general y estilo del texto del cuerpo */
+body {
+  margin: 0;
+  padding: 0; 
+  font-family: 'Spectral', serif; 
+  background: url('modo claro2.jpg') no-repeat center center fixed; 
+  background-size: cover; /* la imagen cubre toda la pantalla */
+  color: #f5e6ca; 
+  transition: background 0.5s ease-in-out, color 0.3s; /* hace que el cambio de color y fondo sea suave */
+}
+
+/* fondo y color del texto cuando se activa el modo oscuro */
+.dark-mode {
+  background: url('modo oscuro2.jpg') no-repeat center center fixed; 
+  color: #ac9b61; 
+}
+
+/* diseño del encabezado: logo, botón, barra superior */
+header {
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; /* centra los elementos verticalmente */
+  background: rgba(0, 0, 0, 0.85); 
+  padding: 15px 40px;
+  border-bottom: 2px solid #d4af37; 
+  position: sticky; /* mantiene el header arriba al bajar*/
+  top: 0;
+  z-index: 1000; /* asegura que quede por encima de otros elementos */
+  transition: background 0.5s, border-color 0.5s; /* animación suave al cambiar color */
+}
+
+/* tamaño del logo */
+header img {
+  width: 90px; 
+  height: auto; 
+}
+
+/* diseño del botón de modo oscuro */
+#btn-dark-mode {
+  background: linear-gradient(135deg, #d4af37, #f8e473); /* degradado */
+  color: #000; 
+  font-weight: bold; /* texto en negrita */
+  border: none; 
+  padding: 8px 15px; 
+  border-radius: 8px; 
+  cursor: pointer; /* cambia el cursor al pasar encima */
+  transition: 0.3s; 
+}
+
+/* efecto al pasar el ratón sobre el botón */
+#btn-dark-mode:hover {
+  transform: scale(1.1); /* agranda un poco el botón */
+  box-shadow: 0 0 20px #a69d63; /* agrega el brillo dorado */
+}
+
+/* estilo de la parte principal con el título */
+.main-container {
+  text-align: center; 
+  margin-top: 80px; 
+}
+
+/* texto pequeño debajo del título */
+.main-container p {
+  font-style: italic; /* texto en cursiva */
+  font-size: 1.2rem; /* tamaño un poco más grande */
+}
+
+/* título principal harry potter */
+.main-container h1 {
+  font-family: 'Cinzel Decorative', serif; /* usa la fuente decorativa */
+  font-size: 4rem; 
+  margin: 10px 0; 
+  color: #ffd700; 
+  text-shadow: 3px 3px 10px #000; /* sombra negra detrás del texto */
+  transition: color 0.3s; 
+}
+
+/* texto pequeño debajo del título */
+.main-container span {
+  font-size: 1.3rem; 
+  color: #f5e6ca; 
+}
+
+/* diseño del cuadro de búsqueda y botón */
+.search {
+  text-align: center; 
+  margin: 40px 0; 
+}
+
+/* estilo del cuadro de texto donde se busca */
+.search input {
+  padding: 10px;
+  width: 250px;
+  border: 2px solid #d4af37;
+  border-radius: 6px; 
+  background: rgba(255, 255, 255, 0.9); /* fondo  semitransparente */
+  font-size: 1rem; 
+  transition: background 0.4s, border-color 0.4s; 
+}
+
+/* estilo del botón de buscar */
+.search button {
+  background: linear-gradient(135deg, #c59d00, #ffdf00); 
+  color: #000; 
+  font-weight: bold; 
+  padding: 10px 18px;
+  border: none; 
+  border-radius: 6px;
+  margin-left: 10px; /* espacio al lado del input */
+  cursor: pointer; 
+  box-shadow: 0 0 10px #ffd700; 
+  transition: 0.3s; 
+}
+
+/* efecto al pasar el ratón sobre el botón de buscar */
+.search button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px #fff700; 
+}
+
+/* diseño del contenedor donde van las tarjetas de personajes */
+.personajes-container {
+  display: grid; /* usa rejilla para colocar las tarjetas */
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); /* acomoda las columnas automáticamente */
+  gap: 40px; 
+  padding: 30px; 
+  justify-items: center; 
+  margin-top: 250px; 
+}
+
+/* estilo de cada tarjeta de personaje */
+.pelicula {
+  background: rgba(0, 0, 0, 0.7); 
+  border: 2px solid #c59d00; 
+  border-radius: 12px; 
+  padding: 20px; 
+  width: 220px; 
+  text-align: center; 
+  color: #f5e6ca; 
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.3); 
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.5s, background 0.5s; 
+}
+
+/* efecto al pasar el ratón sobre la tarjeta */
+.pelicula:hover {
+  transform: translateY(-10px); /* hace que la tarjeta se eleve un poco */
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.6); /* agrega un brillo blanco */
+}
+
+/* estilo de la imagen dentro de cada tarjeta */
+.pelicula img {
+  width: 100%; 
+  height: 280px; 
+  object-fit: cover; /* ajusta la imagen sin deformarla */
+  border-radius: 10px; 
+  border: 2px solid #d4af37; 
+  transition: border-color 0.5s; 
+}
+
+/* estilo del nombre del personaje */
+.pelicula h3 {
+  font-family: 'Cinzel Decorative', serif; 
+  color: #ffdf00; 
+  margin: 10px 0 5px; 
+  transition: color 0.5s; 
+}
+
+/* texto de la casa del personaje */
+.pelicula p {
+  font-size: 0.9rem;
+  color: #e0d6a8; 
+}
+
+/* diseño del botón que carga más personajes */
+.btn-container {
+  text-align: center; 
+  margin: 40px 0; 
+}
+
+/* estilo del botón de cargar más */
+#btn-load-more {
+  background: linear-gradient(135deg, #d4af37, #ffea7f); 
+  color: #000; 
+  font-weight: bold; 
+  border: none; 
+  padding: 12px 25px; 
+  border-radius: 10px; 
+  cursor: pointer; 
+  box-shadow: 0 0 15px #ffd700; 
+  transition: all 0.3s; 
+}
+
+/* efecto cuando pasas el ratón sobre el botón */
+#btn-load-more:hover {
+  transform: scale(1.1); 
+  box-shadow: 0 0 25px #fff700; 
+}
+
+/* ventana emergente (modal) para ver la info de un personaje */
+.modal {
+  display: none; /* oculta el modal por defecto */
+  position: fixed; /* se queda fijo en la pantalla */
+  z-index: 2000; /* se pone encima de todo */
+  left: 0; 
+  top: 0;
+  width: 100%; 
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8); 
+  justify-content: center; 
+  align-items: center; 
+}
+
+/* caja de contenido dentro del modal */
+.modal-content {
+  background: rgba(0, 0, 0, 0.9); 
+  border: 2px solid #d4af37; 
+  border-radius: 12px; 
+  color: #f5e6ca; 
+  padding: 20px; 
+  text-align: center; 
+  width: 320px; 
+  position: relative; /* permite posicionar la x de cierre */
+  box-shadow: 0 0 30px #d4af37; 
+}
+
+/* imagen dentro del modal */
+.modal-content img {
+  width: 180px; 
+  border-radius: 10px;
+  margin-bottom: 10px; /* espacio debajo de la imagen */
+  border: 2px solid #d4af37;
+}
+
+/* botón de cerrar (la x del modal) */
+#closeModal {
+  position: absolute; /* posición fija dentro del modal */
+  top: 10px; 
+  right: 15px;
+  color: #ffd700; 
+  font-size: 28px; 
+  cursor: pointer;
+}
+
+/* efecto al pasar el ratón sobre la x */
+#closeModal:hover {
+  color: #fff; 
+}
+
+/* estilo para modo oscuro */
+.dark-mode header {
+  background: rgba(20, 20, 20, 0.9);
+  border-bottom: 2px solid #9c8f4e;
+}
+
+.dark-mode #btn-dark-mode {
+  background: linear-gradient(135deg, #9c8f4e, #c2b264);
+  color: #fff;
+  box-shadow: 0 0 15px #a6985a;
+}
+
+.dark-mode #btn-dark-mode:hover {
+  box-shadow: 0 0 20px #d4c87c;
+}
+
+/* Barra de búsqueda */
+.dark-mode .search input {
+  border-color: #9c8f4e;
+  background: rgba(40, 40, 40, 0.8);
+  color: #f5e6ca;
+}
+
+.dark-mode .search button {
+  background: linear-gradient(135deg, #9c8f4e, #c2b264);
+  color: #fff;
+  box-shadow: 0 0 10px #c2b264;
+}
+
+.dark-mode .search button:hover {
+  box-shadow: 0 0 20px #e6d98f;
+}
+
+/* Tarjetas de personajes */
+.dark-mode .pelicula {
+  background: rgba(40, 40, 40, 0.9);
+  border: 2px solid #9c8f4e;
+  box-shadow: 0 0 15px rgba(200, 180, 90, 0.3);
+}
+
+.dark-mode .pelicula img {
+  border-color: #9c8f4e;
+}
+
+.dark-mode .pelicula h3 {
+  color: #e6d98f;
+}
+
+/* Botón de cargar más */
+.dark-mode #btn-load-more {
+  background: linear-gradient(135deg, #9c8f4e, #c2b264);
+  color: #fff;
+  box-shadow: 0 0 15px #c2b264;
+}
+
+.dark-mode #btn-load-more:hover {
+  box-shadow: 0 0 25px #e6d98f;
+}
+
+
